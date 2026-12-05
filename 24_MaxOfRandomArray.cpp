@@ -24,9 +24,17 @@ void PrintArray(int arr[100], int arrLength)
     cout << "\n";
 }
 
-void MaxOfRandom()
+int MaxNumberInArray(int arr[100], int arrLength)
 {
-    
+    int Max = 0;
+
+    for (int i = 0; i < arrLength; i++)
+    {
+        if (arr[i] > Max)
+            Max = arr[i];
+    }
+
+    return Max;
 }
 
 int main()
@@ -40,6 +48,8 @@ int main()
 
     cout << "\nArray Elements: ";
     PrintArray(arr, arrLength);
+
+    cout << "\nMax Number is: " << MaxNumberInArray(arr, arrLength) << endl;
 
     return 0;
 }
