@@ -1,5 +1,6 @@
 #include <iostream>
-#include <cmath>
+#include <cstdlib>
+#include <ctime>
 using namespace std;
 
 // My Solution
@@ -8,7 +9,7 @@ enum enPrimeNotPrime {Prime = 1, NotPrime = 2};
 
 enPrimeNotPrime CheckPrime(int Number)
 {
-    int M = round(Number / 2);
+    int M = Number / 2;
 
     for (int Counter = 2; Counter <= M; Counter++)
     {
@@ -52,20 +53,13 @@ void FillArrayOnlyPrime(int arr[100], int PrimeNumbers[100], int arrLength, int 
     {
         if (CheckPrime(arr[i]) == enPrimeNotPrime::Prime)
         {
-            PrimeNumbers[i] = arr[i];
+            PrimeNumbers[Counter] = arr[i];
 
             Counter++;
         }   
     }
 }
 
-void PrintOnlyPrime(int PrimeNumbers[100], int Counter)
-{
-    for (int i = 0; i < Counter; i++)
-    {
-        cout << PrimeNumbers[i] << " ";
-    }
-}
 
 int main()
 {
@@ -84,7 +78,7 @@ int main()
     FillArrayOnlyPrime(arr, PrimeNumbers, arrLength, Counter);
    
     cout << "\nPrime Numbers in array2: ";
-    PrintOnlyPrime(PrimeNumbers, Counter);
+    PrintArray(PrimeNumbers, Counter);
 
     return 0;
 }
